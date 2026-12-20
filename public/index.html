@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102e42">
+<title>Daily rig check</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23102e42%22/%3E%3Cpath d=%22M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z%22 fill=%22%233bd0b0%22/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<header><div>
+  <div class="flex between">
+    <div><div class="cap" id="org">EMS · shift inspection</div><h1 id="title">Daily rig check</h1></div>
+    <div class="flex noprint"><button id="changeUnit" class="hidden" onclick="Crew.leave()">Change unit</button></div>
+  </div>
+  <div id="progressWrap" class="hidden"><div class="track"><div id="bar"></div></div><div class="flex between"><b id="progress"></b><small id="status"></small></div></div>
+</div></header>
+
+<main>
+  <div id="demo" class="notice hidden">Demo mode (opened from disk). Checks save in this browser only. Deploy to Netlify to share them with admins (see README).</div>
+
+  <!-- Unit picker -->
+  <section id="pick">
+    <div id="queue"></div>
+    <div id="codeBox" class="panel hidden">
+      <h2>Crew code</h2>
+      <p class="muted">Enter the station code from your supervisor. This device remembers it.</p>
+      <form class="flex" onsubmit="event.preventDefault();Crew.enterCode()">
+        <input id="code" class="grow" inputmode="numeric" autocomplete="off" aria-label="Crew code" placeholder="Code">
+        <button class="primary">Continue</button>
+      </form>
+      <small id="codeErr" class="alerttext"></small>
+    </div>
+    <div id="unitBox" class="hidden">
+      <h2>Pick your unit</h2>
+      <div class="units" id="units"></div>
+    </div>
+    <div id="loadErr"></div>
+    <p class="foot">No login needed for crews. Do not enter patient information anywhere in this app.<br><a href="admin.html">Admin sign-in</a></p>
+  </section>
+
+  <!-- Checklist -->
+  <section id="check" class="hidden">
+    <div id="unitNotice"></div>
+    <div class="panel">
+      <div class="fields" id="meta"></div>
+      <small id="metaWarn" class="alerttext" style="margin-top:8px"></small>
+      <small id="draftNote" style="margin-top:6px"></small>
+    </div>
+    <div id="knownBox"></div>
+    <div class="tools flex">
+      <input id="search" type="search" aria-label="Search rig" placeholder="Find equipment or medication" oninput="Crew.render()">
+      <button id="v-all" onclick="Crew.view('all')">All</button>
+      <button id="v-todo" onclick="Crew.view('todo')">Pending</button>
+      <button id="v-flags" onclick="Crew.view('flags')">Issues</button>
+    </div>
+    <small style="margin-bottom:10px">Tap OK after checking an item. A count at or above target marks OK automatically. Below target flags a restock. Expired dates flag automatically. Tap a selected status to undo.</small>
+    <div id="list"></div>
+    <div class="panel">
+      <label>Handoff notes · no patient information
+        <textarea rows="3" id="notes" placeholder="Repairs, restocking, notifications or follow-up"></textarea></label>
+    </div>
+    <div class="flex between noprint" style="margin-bottom:6px">
+      <button class="danger" onclick="Crew.discard()">Discard this check</button>
+      <button onclick="Crew.print()">Print / PDF</button>
+    </div>
+    <div class="sticky-submit noprint"><button class="primary" id="submitBtn" onclick="Crew.submit()">Submit check</button></div>
+  </section>
+
+  <!-- Done -->
+  <section id="done" class="hidden"></section>
+</main>
+<section id="paper"></section>
+
+<script src="assets/template.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/crew.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102e42">
+<meta name="robots" content="noindex">
+<title>Rig check · Admin</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23102e42%22/%3E%3Cpath d=%22M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z%22 fill=%22%233bd0b0%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header><div style="padding-bottom:0">
+  <div class="flex between">
+    <div><div class="cap" id="org">EMS · fleet readiness</div><h1>Rig check admin</h1></div>
+    <div class="flex"><small id="who"></small><button id="outBtn" class="hidden" onclick="Admin.signOut()">Sign out</button></div>
+  </div>
+  <nav class="tabs hidden" id="tabs"></nav>
+</div></header>
+
+<main>
+  <div id="demo" class="notice hidden">Demo mode (opened from disk). Data lives in this browser only and any email signs in. Deploy to Netlify to go live (see README).</div>
+
+  <section id="login" class="hidden">
+    <div class="panel" style="max-width:420px;margin:30px auto">
+      <h2>Admin sign-in</h2>
+      <form onsubmit="event.preventDefault();Admin.signIn()">
+        <label>Email<input id="email" type="email" autocomplete="username" required></label><br>
+        <label>Password<input id="pw" type="password" autocomplete="current-password"></label><br>
+        <button class="primary" style="width:100%">Sign in</button>
+      </form>
+      <small id="loginErr" class="alerttext" style="margin-top:8px"></small>
+      <small style="margin-top:10px">Crews do not sign in. They use the <a href="./">check page</a>.</small>
+    </div>
+  </section>
+
+  <section id="app" class="hidden"><div id="view"></div></section>
+</main>
+<section id="paper"></section>
+
+<dialog id="dlg"><div class="head"><h2 id="dlgTitle" style="margin:0"></h2><button onclick="dlg.close()" aria-label="Close">✕</button></div><div class="body" id="dlgBody"></div></dialog>
+
+<script src="assets/template.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
